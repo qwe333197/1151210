@@ -469,5 +469,15 @@
     <span>© 2026 Vera · My Personal Space</span>
     <span>Curiosity · Exploration · Craft</span>
   </footer>
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', function (event) {
+    const fromProject = /\/115120[57](?:\/|$)/.test(document.referrer);
+    if (event.persisted || fromProject || !location.hash) {
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    }
+  });
+</script>
 </body>
 </html>
