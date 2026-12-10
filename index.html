@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Vera｜我的作品集</title>
+  <title>Vera｜個人介紹</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -33,7 +33,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 頂部編輯導覽列 */
     nav {
       position: sticky;
       top: 0;
@@ -74,11 +73,6 @@
       transition: color 0.2s ease;
     }
 
-    nav a[aria-current="page"] {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
     nav a::after {
       content: "";
       position: absolute;
@@ -90,20 +84,13 @@
       transition: width 0.25s ease;
     }
 
-    nav a[aria-current="page"]::after,
-    nav a:hover::after {
-      width: 100%;
-    }
+    nav a:hover { color: var(--text-primary); }
+    nav a:hover::after { width: 100%; }
 
-    nav a:hover {
-      color: var(--text-primary);
-    }
-
-    /* Hero 刊頭區塊 */
     header {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 84px 6% 64px;
+      padding: 96px 6% 76px;
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -117,20 +104,20 @@
     }
 
     header h1 {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin: 14px 0 18px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(42px, 6.5vw, 76px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 16px 0 22px;
       color: var(--text-primary);
     }
 
     header p {
       max-width: 580px;
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       color: var(--text-secondary);
-      margin: 0 0 30px;
+      margin: 0 0 34px;
       font-weight: 300;
     }
 
@@ -138,23 +125,22 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      padding: 10px 22px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 12px 26px;
       border-radius: 999px;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
-      transition: all 0.2s ease;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .button:hover {
-      border-color: var(--text-primary);
-      transform: translateX(-2px);
+      background: #3F3F46;
+      transform: translateY(-2px);
     }
 
-    /* 主內容 */
     main {
       max-width: 1080px;
       margin: 0 auto;
@@ -162,11 +148,19 @@
     }
 
     section {
-      padding: 52px 0;
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
       scroll-margin-top: 85px;
     }
 
+    section:last-child { border-bottom: none; }
+
     .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 28px;
     }
 
@@ -198,6 +192,8 @@
       color: var(--text-secondary);
     }
 
+    p:last-child { margin-bottom: 0; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -209,16 +205,43 @@
       border: 1px solid var(--border-hairline);
       border-radius: 12px;
       padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .card:hover {
+    .grid .card:hover {
       transform: translateY(-4px);
       border-color: #A1A1AA;
       box-shadow: 0 14px 30px -12px rgba(24, 24, 27, 0.08);
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .portfolio-intro {
+      max-width: 680px;
+      margin-bottom: 30px;
+      font-size: 0.96rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .project-meta {
@@ -239,27 +262,8 @@
       transition: opacity 0.2s ease;
     }
 
-    .work-name:hover {
-      opacity: 0.68;
-    }
-
-    .tags-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: var(--accent-pill);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      padding: 4px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
+    .work-name:hover,
+    .work-name:focus-visible { opacity: 0.68; }
 
     details {
       border-top: 1px solid var(--border-hairline);
@@ -287,18 +291,14 @@
       color: var(--text-muted);
     }
 
-    details[open] summary::after {
-      content: "−";
-    }
+    details[open] summary::after { content: "−"; }
 
     details p {
       margin-top: 10px;
       font-size: 0.92rem;
     }
 
-    .project-footer {
-      margin-top: 24px;
-    }
+    .project-footer { margin-top: 24px; }
 
     .project-link {
       display: flex;
@@ -314,9 +314,7 @@
       transition: background-color 0.2s ease;
     }
 
-    .project-link:hover {
-      background: #3F3F46;
-    }
+    .project-link:hover { background: #3F3F46; }
 
     .return-hint {
       display: block;
@@ -340,8 +338,8 @@
     }
 
     @media (max-width: 640px) {
-      header { padding: 60px 6% 48px; }
-      section { padding: 40px 0; }
+      header { padding: 64px 6% 54px; }
+      section { padding: 42px 0; }
       .card { padding: 22px; }
     }
   </style>
@@ -350,25 +348,83 @@
   <nav>
     <strong>VERA · MY SPACE</strong>
     <div class="nav-links">
-      <a href="index.html">自我介紹</a>
-      <a aria-current="page" href="portfolio.html">我的作品集</a>
+      <a href="#about">關於我</a>
+      <a href="#interests">興趣與生活</a>
+      <a href="#values">生活理念</a>
+      <a href="#goals">未來方向</a>
+      <a href="#projects">我的作品集</a>
     </div>
   </nav>
 
   <header>
-    <div class="eyebrow">Learn · Design · Build</div>
-    <h1>我的作品集</h1>
-    <p>選擇專案，探索我的網頁實作與系統設計。</p>
-    <a class="button" href="index.html">← 返回自我介紹</a>
+    <div class="eyebrow">Hello, Nice to Meet You</div>
+    <h1>Hi, I'm Vera.</h1>
+    <p>保持好奇，享受探索，在每一次學習中發現新的可能。</p>
+    <a class="button" href="#projects">瀏覽我的作品集 →</a>
   </header>
 
   <main>
-    <section id="projects">
+    <section id="about">
       <div class="section-header">
-        <h2><span class="section-num">01 /</span>專案作品 Selected Works</h2>
+        <h2><span class="section-num">01 /</span>關於我 About Me</h2>
+      </div>
+      <div class="card">
+        <p>你好，我是 Vera！我喜歡接觸不同領域的新知，也享受從日常生活中發現問題、尋找答案的過程。對我而言，學習不只是累積知識，更是認識自己、拓展視野的一種方式。</p>
+        <p>我希望在生活與學習之間找到自己的步調，透過持續探索與實作，讓每一個想法都有機會成為新的體驗。</p>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-header">
+        <h2><span class="section-num">02 /</span>興趣與生活 Interests</h2>
       </div>
       <div class="grid">
         <article class="card">
+          <h3>自然與探索</h3>
+          <p>對自然環境、山岳資訊與科學知識充滿好奇。</p>
+        </article>
+        <article class="card">
+          <h3>設計與創意</h3>
+          <p>喜歡思考如何讓資訊更清楚、介面更直覺，將創意融入日常。</p>
+        </article>
+        <article class="card">
+          <h3>科技與學習</h3>
+          <p>探索網頁設計、資料整理與數位工具，享受從想法到實作的過程。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="values">
+      <div class="section-header">
+        <h2><span class="section-num">03 /</span>我的生活理念 Values</h2>
+      </div>
+      <div class="card">
+        <div class="tags-wrap">
+          <span class="tag">保持好奇</span>
+          <span class="tag">持續學習</span>
+          <span class="tag">勇於嘗試</span>
+        </div>
+        <p>不急著定義自己的可能性，願意從不同角度思考，並在每一次嘗試中累積經驗。</p>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="section-header">
+        <h2><span class="section-num">04 /</span>未來方向 Goals</h2>
+      </div>
+      <div class="card">
+        <p>希望持續探索自己感興趣的領域，培養獨立思考與解決問題的能力，讓學習與生活相互連結。</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-header">
+        <h2><span class="section-num">05 /</span>我的作品集 Portfolio</h2>
+      </div>
+      <p class="portfolio-intro">點擊作品名稱或下方「點擊進入作品」按鈕，即可在目前分頁開啟作品；進入作品後可隨時點擊頁面內的「← 返回上一頁」按鈕回到此首頁。</p>
+
+      <div class="grid">
+        <article class="card project-card">
           <div>
             <small class="project-meta">Project 01 · 網頁實作</small>
             <h3><a class="work-name" href="https://qwe333197.github.io/1151205/">智慧登山行前氣象與安全評估平台</a></h3>
@@ -385,14 +441,14 @@
           </div>
           <div class="project-footer">
             <a class="project-link" href="https://qwe333197.github.io/1151205/">
-              <span>開啟專案作品</span>
+              <span>點擊進入作品</span>
               <span>→</span>
             </a>
-            <small class="return-hint">支援作品頁內建「← 返回上一頁」返回此頁</small>
+            <small class="return-hint">支援作品頁內建「← 返回上一頁」返回首頁</small>
           </div>
         </article>
 
-        <article class="card">
+        <article class="card project-card">
           <div>
             <small class="project-meta">Project 02 · 資料研究</small>
             <h3><a class="work-name" href="https://qwe333197.github.io/1151207/">台灣登山活動研究資料庫</a></h3>
@@ -408,10 +464,10 @@
           </div>
           <div class="project-footer">
             <a class="project-link" href="https://qwe333197.github.io/1151207/">
-              <span>開啟專案作品</span>
+              <span>點擊進入作品</span>
               <span>→</span>
             </a>
-            <small class="return-hint">支援作品頁內建「← 返回上一頁」返回此頁</small>
+            <small class="return-hint">支援作品頁內建「← 返回上一頁」返回首頁</small>
           </div>
         </article>
       </div>
@@ -420,7 +476,7 @@
 
   <footer>
     <span>© 2026 Vera · My Personal Space</span>
-    <span>個人學習與專案紀錄</span>
+    <span>Curiosity · Exploration · Craft</span>
   </footer>
 </body>
 </html>
